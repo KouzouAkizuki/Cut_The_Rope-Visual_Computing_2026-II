@@ -49,4 +49,9 @@ export default [
       'no-var': 'error',
     },
   },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.node } },
+    rules: { 'no-undef': 'error', 'no-unused-vars': 'warn' },
+  },
 ];
