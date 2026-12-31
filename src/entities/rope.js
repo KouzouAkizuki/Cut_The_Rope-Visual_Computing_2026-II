@@ -231,7 +231,8 @@ function crossVec (ax, ay, bx, by) {
     return ax * by - ay * bx;
 }
 
-function segmentIntersection (a, b, c, d) {
+// Exportado solo para tests (corte de cuerdas); no forma parte de la API del juego.
+export function segmentIntersection (a, b, c, d) {
     const r1x = b.x - a.x, r1y = b.y - a.y;
     const r2x = d.x - c.x, r2y = d.y - c.y;
     const denom = crossVec(r1x, r1y, r2x, r2y);
