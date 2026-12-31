@@ -10,14 +10,14 @@ export class Rope {
         this.head = null;
         this.tail = null;
         this.parts = [];
-        this.cut = -1;
+        this.cutIndex = -1; // -1 = sin corte; >= 0 = índice del segmento cortado
         this.cutTime = 0;
         this.forceWhite = false;
         this.relaxed = 0;
     }
 
     get isCut () {
-        return this.cut !== -1;
+        return this.cutIndex !== -1;
     }
 
     create () {
@@ -70,7 +70,7 @@ export class Rope {
     update (delta) {
         if (this.cutTime > 0) {
             this.cutTime = Math.max(0, this.cutTime - delta);
-            if (this.cutTime < ROPE_T.cutFadeTime && this.forceWhite) this.removePart(this.cut);
+            if (this.cutTime < ROPE_T.cutFadeTime && this.forceWhite) this.removePart(this.cutIndex);
             if (this.cutTime === 0) this.release();
         }
         if (this.parts.length === 0) return;
@@ -96,7 +96,7 @@ export class Rope {
     }
 
     setCut (part) {
-        this.cut = part;
+        this.cutIndex = part;
         this.cutTime = ROPE_T.cutTime;
         this.forceWhite = true;
     }
@@ -122,7 +122,7 @@ export class Rope {
     release () {
         const own = new Set(this.parts);
         if (this.tail) this.tail.constraints = this.tail.constraints.filter((c) => !own.has(c.cp));
-        if (this.cut === -1) this.cut = 0;
+        if (this.cutIndex === -1) this.cutIndex = 0; // 0 = liberada sin corte; ver isCut
         this.cutTime = 0;
         this.forceWhite = false;
         this.parts = [];
@@ -130,8 +130,8 @@ export class Rope {
 
     draw () {
         if (this.parts.length > 0) {
-            const alpha = this.cut === -1 || this.forceWhite ? 1 : this.cutTime / ROPE_T.cutFadeTime;
-            if (this.cut === -1) {
+            const alpha = this.cutIndex === -1 || this.forceWhite ? 1 : this.cutTime / ROPE_T.cutFadeTime;
+            if (this.cutIndex === -1) {
                 this.drawPiece(this.parts, alpha);
             } else {
                 const head = [];
@@ -231,7 +231,8 @@ function crossVec (ax, ay, bx, by) {
     return ax * by - ay * bx;
 }
 
-function segmentIntersection (a, b, c, d) {
+// Exportado solo para tests (corte de cuerdas); no forma parte de la API del juego.
+export function segmentIntersection (a, b, c, d) {
     const r1x = b.x - a.x, r1y = b.y - a.y;
     const r2x = d.x - c.x, r2y = d.y - c.y;
     const denom = crossVec(r1x, r1y, r2x, r2y);

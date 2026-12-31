@@ -1,0 +1,56 @@
+name: Reportar un bug
+description: Reporta un comportamiento incorrecto en el juego
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mejorar el proyecto. Describe el bug con la mayor precisión posible.
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador
+      description: ¿Con qué navegador y versión ocurre? (p. ej. Chrome 131, Firefox 133)
+      placeholder: Chrome 131
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      description: ¿En qué sistema ocurre? (p. ej. Windows 11, Ubuntu 24.04)
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Nivel
+      description: ¿En qué nivel ocurre? (número del 1 al 25, o "menú/título" si aplica)
+      placeholder: 7
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Lista de pasos para reproducir el comportamiento.
+      placeholder: |
+        1. Abrir el nivel 7
+        2. Cortar la cuerda izquierda
+        3. El dulce atraviesa la cuerda
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+      placeholder: El dulce debería quedar colgado de la cuerda derecha.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Información adicional
+      description: Capturas, enlaces a la demo, anything else.

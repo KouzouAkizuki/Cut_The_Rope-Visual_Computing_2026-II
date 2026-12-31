@@ -2,7 +2,7 @@ const BOOT_SHEETS = [
   'loaderbar_full',
 ];
 
-const SPRITE_SHEETS = [
+export const SPRITE_SHEETS = [
   'bgr_01_cover',
   'candies/obj_candy_01_new',
   'char_supports',
@@ -28,7 +28,7 @@ const SPRITE_SHEETS = [
   'font_numbers_big',
 ];
 
-const SPRITE_IMAGES = [
+export const SPRITE_IMAGES = [
   'backgrounds/bgr_01_p1',
   'backgrounds/bgr_01_p2',
   'cut_the_rope_logo',

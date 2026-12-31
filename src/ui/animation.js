@@ -1,7 +1,5 @@
 export class Animation {
 
-  static _cache = new Map();
-
   constructor (data, options = {}) {
     if (!data || !data.states || typeof data.states !== 'object') {
       throw new Error('Animation: `data.states` es obligatorio.');
@@ -16,6 +14,7 @@ export class Animation {
     this._elapsed = 0;
     this._finished = false;
     this._playing = true;
+    this._framesCache = {};
 
     const initial = options.state || data.defaultState || names[0];
     if (!this.hasState(initial)) throw new Error(`Animation: estado desconocido "${initial}".`);
@@ -36,12 +35,11 @@ export class Animation {
   }
 
   frames (name = this._stateName) {
-    const key = `${this.data.sheet ? this.data.sheet.src : ''}:${name}`;
-    let frames = Animation._cache.get(key);
+    let frames = this._framesCache[name];
     if (!frames) {
       if (!this.image) throw new Error('Animation: asigna la imagen antes de recortar.');
       frames = this.getStateConfig(name).frames.map((f) => this.image.get(f.x, f.y, f.w, f.h));
-      Animation._cache.set(key, frames);
+      this._framesCache[name] = frames;
     }
     return frames;
   }
@@ -58,26 +56,6 @@ export class Animation {
     return this._currentFrame;
   }
 
-  get frameCount () {
-    return this.getStateConfig().frames.length;
-  }
-
-  get isFinished () {
-    return this._finished;
-  }
-
-  get isReady () {
-    return !!this.frame;
-  }
-
-  get progress () {
-    const config = this.getStateConfig();
-    const fps = config.fps > 0 ? config.fps : 12;
-    const total = (config.frames.length * 1000) / fps;
-    const elapsed = this._currentFrame * (1000 / fps) + this._elapsed;
-    return total > 0 ? Math.min(1, elapsed / total) : 1;
-  }
-
   play (name, options = {}) {
     if (!this.hasState(name)) throw new Error(`Animation: estado desconocido "${name}".`);
     const restart = options.restart !== false;
@@ -90,16 +68,6 @@ export class Animation {
     this._elapsed = 0;
     this._finished = false;
     this._playing = true;
-    return this;
-  }
-
-  pause () {
-    this._playing = false;
-    return this;
-  }
-
-  resume () {
-    if (!this._finished) this._playing = true;
     return this;
   }
 
