@@ -53,6 +53,7 @@ function draw () {
             loading = null;
             game = new Game(LEVELS);
             game.showTitle();
+            window.__ctr = { game };
         }
         return;
     }

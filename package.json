@@ -38,6 +38,7 @@
   },
   "homepage": "https://github.com/ShryhakAkizuki/Cut_The_Rope-Visual_Computing_2026-II#readme",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@vitest/coverage-v8": "^3.2.7",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
