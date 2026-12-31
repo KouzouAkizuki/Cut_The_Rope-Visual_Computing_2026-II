@@ -37,7 +37,7 @@ Cada push a `main` (o disparación manual desde Actions) publica el contenido de
 - **Configuración previa (una vez, desde la UI de GitHub):** Settings → Pages → Build and deployment → Source: "Deploy from a branch", Branch: `main`, Folder: `/ (root)`.
 - **Concurrencia:** solo hay un despliegue a la vez; un push nuevo cancela el en curso.
 - **Rollback:** revierte el commit problemático y haz push de nuevo a `main`.
-- **URL de producción:** https://shryhakakizuki.github.io/Cut_The_Rope-Visual_Computing_2026-II/
+- **URL de producción:** https://kouzouakizuki.github.io/Cut_The_Rope-Visual_Computing_2026-II/
 
 ## 4. Agregar un nivel
 
