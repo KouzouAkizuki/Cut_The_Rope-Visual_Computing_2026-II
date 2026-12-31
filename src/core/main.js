@@ -2,6 +2,7 @@ import { Sprites } from '../ui/sprites.js';
 import { Fonts } from '../ui/fonts.js';
 import { LoadingScreen } from '../ui/loading.js';
 import { Game } from './game.js';
+import { Sound } from './audio.js';
 import { VIEW, TUNING } from '../data/config.js';
 import { LEVELS } from '../data/levels.js';
 
@@ -16,6 +17,7 @@ function preload () {
 }
 
 function setup () {
+    Sound.init();
     createCanvas(VIEW.w, VIEW.h);
     fitCanvas();
 
@@ -51,6 +53,7 @@ function draw () {
             loading = null;
             game = new Game(LEVELS);
             game.showTitle();
+            window.__ctr = { game };
         }
         return;
     }

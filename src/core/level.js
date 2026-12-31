@@ -47,12 +47,10 @@ export class Level {
       },
       autoAnchors: (e) => {
         const autoAnchor = new AutoAnchor(e.x, e.y, e.radius, e.length, e.chain);
-        autoAnchor.createBody();
         return autoAnchor;
       },
       stars:       (e) => {
         const star = new Star(e.x, e.y, e.path, e.moveSpeed);
-        star.createBody();
         return star;
       },
       bubbles:     (e) => {

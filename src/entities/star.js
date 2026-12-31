@@ -13,8 +13,6 @@ export class Star {
         this.mover = createMover(x, y, path, moveSpeed);
     }
 
-    createBody () {}
-
     touches (pos) {
         return Math.abs(pos.x + CANDY_STAR_BOX.dx - (this.x + STAR_BOX.dx)) <= CANDY_STAR_BOX.hw + STAR_BOX.hw
             && Math.abs(pos.y + CANDY_STAR_BOX.dy - (this.y + STAR_BOX.dy)) <= CANDY_STAR_BOX.hh + STAR_BOX.hh;

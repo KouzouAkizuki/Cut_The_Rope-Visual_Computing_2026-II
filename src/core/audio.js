@@ -8,7 +8,6 @@ export const Sound = {
   buffers: {},
   failed: {},
   warned: {},
-  ready: Promise.resolve(),
   musicName: null,
   musicSource: null,
   musicTrackGain: null,
@@ -46,7 +45,7 @@ export const Sound = {
 
     this.armUnlock();
     this.watchVisibility();
-    this.ready = this.loadAll();
+    this.loadAll();
   },
 
   // ---------- carga ----------
@@ -81,10 +80,6 @@ export const Sound = {
       const p = this.ctx.decodeAudioData(bytes, resolve, reject);
       if (p && typeof p.then === 'function') p.then(resolve, reject);
     });
-  },
-
-  isLoaded (name) {
-    return Boolean(this.buffers['sfx:' + name] || this.buffers['music:' + name]);
   },
 
   // ---------- efectos ----------
@@ -247,5 +242,3 @@ export const Sound = {
     console.warn('Sound: nombre desconocido "' + name + '"');
   },
 };
-
-Sound.init();

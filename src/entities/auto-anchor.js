@@ -20,8 +20,6 @@ export class AutoAnchor {
     this.dashes = AutoAnchor.circleDashes(this.x, this.y, this.radius);
   }
 
-  createBody () {}
-
   canAttach () {
     return !this.used;
   }
