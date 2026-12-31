@@ -2,7 +2,6 @@
   "name": "cut_the_rope-visual_computing_2026-ii",
   "version": "1.0.0",
   "description": "Recreación de *Cut the Rope* en el navegador con p5.js: los 25 niveles de la primera caja (Cardboard Box), con cuerdas, cuerdas automáticas, burbujas, púas, estrellas, tutoriales, música y efectos.",
-  "main": "index.js",
   "directories": {
     "doc": "docs"
   },
@@ -14,9 +13,19 @@
     "type": "git",
     "url": "git+https://github.com/ShryhakAkizuki/Cut_The_Rope-Visual_Computing_2026-II.git"
   },
-  "keywords": [],
+  "keywords": [
+    "game",
+    "p5js",
+    "matterjs",
+    "verlet",
+    "cut-the-rope",
+    "javascript"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "private": true,
   "bugs": {
